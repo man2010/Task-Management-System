@@ -1,0 +1,100 @@
+.navbar {
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  background: linear-gradient(135deg, #3f51b5 0%, #7e57c2 100%); /* Dégradé indigo-violet */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); /* Ombre douce pour profondeur */
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  transition: background 0.3s ease;
+}
+
+.navbar-brand {
+  font-size: 22px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform 0.3s ease, color 0.3s ease;
+
+  /* Ajout d'une icône via pseudo-élément pour éviter de modifier le HTML */
+  &::before {
+    content: '\e8b0'; /* Code Unicode pour l'icône Material 'task_alt' */
+    font-family: 'Material Icons';
+    font-size: 24px;
+    color: #ffffff;
+  }
+
+  &:hover {
+    color: #e8eaf6;
+    transform: translateY(-2px); /* Légère élévation au survol */
+  }
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+button[mat-button] {
+  color: #ffffff;
+  text-transform: uppercase;
+  font-weight: 500;
+  font-size: 14px;
+  padding: 8px 16px;
+  margin-left: 12px;
+  border-radius: 20px; /* Coins arrondis pour un look moderne */
+  background: rgba(255, 255, 255, 0.1); /* Fond légèrement transparent */
+  transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+
+  &.active {
+    background: rgba(255, 255, 255, 0.3);
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  }
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.05); /* Légère mise à l'échelle au survol */
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+  }
+}
+
+/* Styles pour mobile */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0 16px;
+  }
+
+  .navbar-brand {
+    font-size: 18px;
+
+    &::before {
+      font-size: 20px;
+    }
+  }
+
+  button[mat-button] {
+    font-size: 12px;
+    padding: 6px 12px;
+    margin-left: 8px;
+  }
+}
+
+/* Animation d'entrée pour la barre de navigation */
+@keyframes slideIn {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.navbar {
+  animation: slideIn 0.5s ease-out forwards;
+}

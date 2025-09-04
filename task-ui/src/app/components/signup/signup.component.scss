@@ -1,0 +1,101 @@
+/* Centrage vertical et horizontal */
+.container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #e0e7ff 0%, #f8fafc 100%);
+    margin-top: 28px;
+}
+
+/* Carte Material */
+mat-card {
+    width: 400px;
+    border-radius: 20px;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.18);
+    background: rgba(255, 255, 255, 0.95);
+    padding: 32px 24px;
+    transition: box-shadow 0.3s;
+}
+
+
+mat-card:hover {
+    box-shadow: 0 16px 40px 0 rgba(31, 38, 135, 0.22);
+}
+
+/* Titre */
+mat-card-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #3b3b5c;
+    text-align: center;
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+}
+
+/* Champs de formulaire */
+mat-form-field {
+    width: 100%;
+    margin-bottom: 18px;
+}
+
+mat-label {
+    color: #6366f1;
+    font-weight: 500;
+    font-size: 1rem;
+}
+
+input[matInput] {
+    font-size: 1rem;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #f3f4f6;
+}
+
+mat-error {
+    font-size: 0.92rem;
+    color: #ef4444;
+    margin-top: 2px;
+}
+
+/* Bouton d'affichage du mot de passe */
+button[mat-icon-button] {
+    color: #6366f1;
+    transition: color 0.2s;
+}
+button[mat-icon-button]:hover {
+    color: #4338ca;
+}
+
+/* Bouton principal */
+button[mat-raised-button] {
+    width: 100%;
+    padding: 12px 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 8px;
+    background: linear-gradient(90deg, #6366f1 0%, #818cf8 100%);
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(99, 102, 241, 0.12);
+    transition: background 0.3s, transform 0.2s;
+}
+
+button[mat-raised-button]:hover:not([disabled]) {
+    background: linear-gradient(90deg, #818cf8 0%, #6366f1 100%);
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 8px 24px rgba(99, 102, 241, 0.18);
+}
+
+button[mat-raised-button][disabled] {
+    background: #c7d2fe;
+    color: #a5b4fc;
+    cursor: not-allowed;
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+    mat-card {
+        width: 98vw;
+        padding: 18px 4vw;
+    }
+}

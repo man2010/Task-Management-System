@@ -1,0 +1,210 @@
+.card-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 40px 20px;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f0f4ff 0%, #f8fafc 100%);
+}
+
+.task-list {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.task-card,
+.comment-card,
+.comment-item {
+  width: 370px;
+  max-width: 95vw;
+  border-radius: 18px;
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.13);
+  background: rgba(255, 255, 255, 0.97);
+  transition: box-shadow 0.3s, transform 0.2s;
+  padding: 24px;
+  margin-bottom: 24px;
+  animation: fadeIn 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.task-details {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.task-name {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #2563eb;
+  margin: 0 0 6px 0;
+  letter-spacing: 0.5px;
+}
+
+.task-description {
+  font-size: 1.05rem;
+  color: #64748b;
+  margin-bottom: 10px;
+  min-height: 38px;
+}
+
+.task-info {
+  margin: 10px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.01rem;
+  padding: 2px 0;
+}
+
+.info-label {
+  color: #6366f1;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+.info-value {
+  color: #334155;
+  font-weight: 500;
+}
+
+mat-divider {
+  margin: 12px 0;
+  background: #e0e7ff;
+  height: 2px;
+  border-radius: 2px;
+}
+
+.comment-card h4,
+.comments-section h4 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #2563eb;
+  margin: 0 0 16px 0;
+}
+
+mat-form-field {
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+mat-form-field textarea {
+  min-height: 80px;
+  font-size: 1rem;
+  color: #334155;
+}
+
+button[mat-raised-button] {
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-weight: 500;
+  background: #6366f1;
+  color: #ffffff;
+  transition: background 0.2s, transform 0.2s;
+}
+
+button[mat-raised-button]:hover {
+  background: #4f46e5;
+  transform: scale(1.05);
+}
+
+button[mat-raised-button][disabled] {
+  background: #e0e7ff;
+  color: #94a3b8;
+  cursor: not-allowed;
+}
+
+.comments-section {
+  width: 370px;
+  max-width: 95vw;
+  margin-top: 10px;
+}
+
+.comment-item mat-card-header {
+  display: flex;
+  align-items: center;
+  padding-bottom: 12px;
+}
+
+.comment-item .example-header-image {
+  background-color: #e0e7ff;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+}
+
+.comment-item mat-card-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #2563eb;
+  margin: 0;
+}
+
+.comment-item mat-card-subtitle {
+  font-size: 0.9rem;
+  color: #64748b;
+}
+
+.comment-item mat-card-content p {
+  font-size: 1rem;
+  color: #334155;
+  margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .task-card,
+  .comment-card,
+  .comment-item,
+  .comments-section {
+    width: 90vw;
+    padding: 20px;
+  }
+
+  .task-name {
+    font-size: 1.2rem;
+  }
+
+  .task-description {
+    font-size: 0.95rem;
+  }
+
+  .info-row {
+    font-size: 0.95rem;
+  }
+
+  .comment-card h4,
+  .comments-section h4 {
+    font-size: 1.1rem;
+  }
+
+  .comment-item mat-card-title {
+    font-size: 1rem;
+  }
+
+  .comment-item mat-card-subtitle {
+    font-size: 0.85rem;
+  }
+
+  .comment-item mat-card-content p {
+    font-size: 0.95rem;
+  }
+}
